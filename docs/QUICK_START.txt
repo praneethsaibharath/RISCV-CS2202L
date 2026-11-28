@@ -1,0 +1,88 @@
+RV32IMF FPGA PROCESSOR DEMO - QUICK START
+=======================================
+For the processor_demo_updated.zip project discussed in this demo.
+
+OVERVIEW
+Five-stage RISC-V processor with floating-point and Zbb operations,
+2 KB instruction/data caches, branch prediction, performance counters,
+and 64 KB BRAM main memory. Firmware runs on the FPGA; a Python dashboard
+receives UART results and compares them with host reference calculations.
+Target: Digilent Nexys A7-100T (xc7a100tcsg324-1), using a 40 MHz build.
+
+REQUIREMENTS
+- AMD/Xilinx Vivado with Artix-7 support and board programming drivers.
+- Python 3 with pip and Tk support for the dashboard.
+- For firmware rebuild: GNU Make, python3, and RISC-V bare-metal GCC/
+  binutils (riscv64-unknown-elf- tools supporting RV32IMF, Zicsr and Zbb).
+- Optional simulation: Icarus Verilog (iverilog and vvp).
+Run all commands from the extracted project root. Tools must be on PATH.
+Use a shell with Make available for firmware compilation.
+
+CODES
+- all codes used are under integration folder
+
+1. INSTALL DASHBOARD DEPENDENCIES
+   python -m pip install -r requirements.txt
+
+2. COMPILE FIRMWARE (OPTIONAL IF USING THE SUPPLIED MEMORY IMAGE)
+   make -B -C firmware
+
+   Produces firmware/avionics_demo.elf, .bin, .dis and avionics_demo.mem.
+   The compiler prefix can be changed using CROSS, for example:
+   make -B -C firmware CROSS=riscv32-unknown-elf-
+
+   Rebuild the FPGA bitstream after changing the firmware memory image.
+
+3. SYNTHESIZE AND IMPLEMENT THE FPGA DESIGN
+   vivado -mode batch -source board/build_vivado.tcl -tclargs 40
+
+   Top module: board/nexys_a7_top.v
+   Constraints: board/nexys_a7.xdc
+   Project: build/vivado_40mhz/avionics.xpr
+   Reports: build/reports_40mhz/
+
+   The script runs synthesis and routing, but DOES NOT generate a bitstream.
+   Review timing_summary.rpt and drc.rpt; resolve reported violations.
+   Open avionics.xpr in Vivado and select Generate Bitstream.
+
+4. PROGRAM THE BOARD
+   Connect and power the Nexys A7 using its programming/UART USB connection.
+   In Vivado: Hardware Manager -> Open Target -> Auto Connect -> Program Device.
+   Select the generated nexys_a7_top.bit, normally located at:
+   build/vivado_40mhz/avionics.runs/impl_1/nexys_a7_top.bit
+
+5. RUN THE DEMO
+   python dashboard.py
+
+   Select the board's actual serial/COM port and connect.
+   Set switches to 0x2032: SW13, SW5, SW4 and SW1 ON; all others OFF.
+   Hold physical CPU RESET, clear the dashboard run, then release reset
+   after the dashboard is connected. Expect 57 startup checks, 100 packets
+   and a completion indication (LED0). Save the dashboard log if needed.
+   Dashboard Reset/Clear alone does NOT restart the FPGA.
+
+DEMO SETTINGS (SET BEFORE EACH FRESH PHYSICAL RESET)
+   0x2032 : Flight / EMA filtering, caches ON, prediction ON.
+   0x6032 : Profiler; timing summary appears after the packet workload.
+   0x6232 : Profiler with prediction bypassed; compare cycles and IPC.
+   0xA032 : Cache-conflict stress mode.
+   0xE001 : Diagnostic positive-infinity case.
+   0xE003 : Diagnostic NaN case.
+
+   SW13: ON = both caches enabled; OFF = both caches bypassed.
+   SW9:  OFF = prediction enabled; ON = prediction bypassed.
+   SW10: OFF = IF PC on 7-segment; ON = software-published result bits.
+   Keep SW11 (10 Hz slow mode) and SW12 (full trace) OFF for normal demos.
+   For prediction comparison, keep the same dashboard session and change
+   only SW9 between reset runs. Clear preserves the comparison history.
+
+OPTIONAL SIMULATION / REGRESSION
+   python tools/run_tests.py
+   python tests/run_modes.py vvp 2032 2232 6032 6232
+
+   Run the first command before the second; it builds reports/firmware.vvp.
+   Test logs are written under reports/. Simulation does not replace
+   routed timing checks or physical FPGA verification.
+
+MORE DETAILS
+See REQUESTED_CHANGES.md and DEMO_START_HERE.md for the revised demo behavior.
