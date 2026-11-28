@@ -6,8 +6,8 @@ Technical guidelines for modifying processor RTL, FPGA board files, bare-metal f
 
 1. **Formatting conventions ([.editorconfig](.editorconfig)):** `4`-space indentation for Verilog, Python, C, and assembly; tabs in `firmware/Makefile`; `2`-space indentation for Markdown, Tcl, and XDC; UTF-8 with LF line endings.
 2. **Core, CSR, and firmware coherence:**
-   - Processor RTL resides in [integration/modules/](integration/modules/).
-   - Shared opcode and CSR constants live in [integration/modules/csr/opcode.vh](integration/modules/csr/opcode.vh); verify actual CSR decode mappings in [csr_perf_counters.v](integration/modules/csr/csr_perf_counters.v) rather than relying solely on header comments.
+   - Processor RTL resides in [rtl/](rtl/).
+   - Shared opcode and CSR constants live in [rtl/csr/opcode.vh](rtl/csr/opcode.vh); verify actual CSR decode mappings in [csr_perf_counters.v](rtl/csr/csr_perf_counters.v) rather than relying solely on header comments.
    - Any change to [firmware/avionics_demo.c](firmware/avionics_demo.c), [firmware/start.S](firmware/start.S), or [firmware/link.ld](firmware/link.ld) requires rebuilding [avionics_demo.mem](avionics_demo.mem) (`make -B -C firmware`) before running simulations or Vivado builds.
 3. **Hardware timing checks:**
    - Separate functional RTL simulation and Yosys structural checks from Vivado post-route timing reports and physical FPGA runs.

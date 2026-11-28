@@ -3,21 +3,21 @@ import os,subprocess,sys
 root=Path(__file__).resolve().parents[1];os.chdir(root)
 (root/'reports').mkdir(exist_ok=True)
 iv=os.environ.get('IVERILOG','iverilog');vvp=os.environ.get('VVP','vvp')
-flags=['-g2012','-Iintegration/modules/csr']
+flags=['-g2012','-Irtl/csr']
 if os.environ.get('IVERILOG_BASE'):flags+=['-B',os.environ['IVERILOG_BASE']]
-core=list(map(str,Path('integration/modules').rglob('*.v')))
+core=list(map(str,Path('rtl').rglob('*.v')))
 for name,files,cwd in [
- ('tb_bp_bypass',['integration/modules/stages/fetch_stage.v','integration/modules/branch/btb_branch_pred.v','tests/tb_bp_bypass.v'],'.'),
- ('tb_integrated_core',core+['integration/testbench/memory_model.v','integration/testbench/tb_integrated_core.v'],'integration/testbench'),
- ('tb_fpu_edges',['integration/modules/arith/fpu_single_core.v','tests/tb_fpu_edges.v'],'.'),
- ('tb_fpu_vectors',['integration/modules/arith/fpu_single_core.v','tests/tb_fpu_vectors.v'],'.'),
- ('tb_pack_equivalence',['integration/modules/arith/fpu_single_core.v','tests/tb_pack_equivalence.v'],'.'),
+ ('tb_bp_bypass',['rtl/stages/fetch_stage.v','rtl/branch/btb_branch_pred.v','tests/tb_bp_bypass.v'],'.'),
+ ('tb_integrated_core',core+['tests/core/memory_model.v','tests/core/tb_integrated_core.v'],'tests/core'),
+ ('tb_fpu_edges',['rtl/arith/fpu_single_core.v','tests/tb_fpu_edges.v'],'.'),
+ ('tb_fpu_vectors',['rtl/arith/fpu_single_core.v','tests/tb_fpu_vectors.v'],'.'),
+ ('tb_pack_equivalence',['rtl/arith/fpu_single_core.v','tests/tb_pack_equivalence.v'],'.'),
  ('tb_zbb_observer',core+['tests/tb_zbb_observer.v'],'.'),
- ('tb_alu_audit',['integration/modules/arith/alu_zbb.v','tests/tb_alu_audit.v'],'.'),
- ('tb_integer_edges',list(map(str,Path('integration/modules/arith').glob('*.v')))+['tests/tb_integer_edges.v'],'.'),
- ('tb_cache_bypass_store',['integration/modules/cache/dcache_controller.v','tests/tb_cache_bypass_store.v'],'.'),
- ('tb_cache_toggle',['integration/modules/cache/dcache_controller.v','tests/tb_cache_toggle.v'],'.'),
- ('tb_cache_latency',['integration/modules/cache/dcache_controller.v','integration/modules/cache/icache_controller.v','tests/tb_cache_latency.v'],'.'),
+ ('tb_alu_audit',['rtl/arith/alu_zbb.v','tests/tb_alu_audit.v'],'.'),
+ ('tb_integer_edges',list(map(str,Path('rtl/arith').glob('*.v')))+['tests/tb_integer_edges.v'],'.'),
+ ('tb_cache_bypass_store',['rtl/cache/dcache_controller.v','tests/tb_cache_bypass_store.v'],'.'),
+ ('tb_cache_toggle',['rtl/cache/dcache_controller.v','tests/tb_cache_toggle.v'],'.'),
+ ('tb_cache_latency',['rtl/cache/dcache_controller.v','rtl/cache/icache_controller.v','tests/tb_cache_latency.v'],'.'),
  ('tb_trace_transport',['board/uart_tx.v','board/uart_trace_transport.v','tests/tb_trace_transport.v'],'.'),
  ('tb_uart',['board/uart_tx.v','tests/tb_uart.v'],'.'),
  ('tb_display',['board/nexys_a7_io_controller.v','tests/tb_display.v'],'.')]:

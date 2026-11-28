@@ -4,7 +4,7 @@ Return to [Root README](../../../README.md).
 
 ## 1. Purpose and Problem Solved
 
-`fpu_single_core` ([integration/modules/arith/fpu_single_core.v](../../../integration/modules/arith/fpu_single_core.v)) executes multi-cycle IEEE-754 single-precision floating-point arithmetic (`FADD.S`, `FSUB.S`, `FMUL.S`, `FDIV.S`) with subnormal handling, special-value generation (`±0`, `±Inf`, canonical `0x7FC00000` QNaN), exception flag reporting (`NV`, `DZ`, `OF`, `UF`, `NX`), and deterministic cycle latencies required by the avionics EMA filter and diagnostic checks.
+`fpu_single_core` ([rtl/arith/fpu_single_core.v](../../../rtl/arith/fpu_single_core.v)) executes multi-cycle IEEE-754 single-precision floating-point arithmetic (`FADD.S`, `FSUB.S`, `FMUL.S`, `FDIV.S`) with subnormal handling, special-value generation (`±0`, `±Inf`, canonical `0x7FC00000` QNaN), exception flag reporting (`NV`, `DZ`, `OF`, `UF`, `NX`), and deterministic cycle latencies required by the avionics EMA filter and diagnostic checks.
 
 ## 2. Internal Flow & Exact Cycle Latencies
 
@@ -32,8 +32,8 @@ Three-state FSM (`S_IDLE`, `S_CALC`, `S_DONE`):
 
 ## 4. Key Files & Symbols
 
-- [integration/modules/arith/fpu_single_core.v](../../../integration/modules/arith/fpu_single_core.v): Module `fpu_single_core`, functions `round_inc`, `pack_rne`, `clz24`, `clz27`.
-- [integration/modules/stages/execute_stage.v](../../../integration/modules/stages/execute_stage.v): Combinational `int_to_float` (`FCVT.S.W[U]`), `FMV.W.X`, `FMV.X.W`, `FSGNJ*`, and `frm_i` selection (`alu_op_i == 7 ? frm_i : alu_op_i`).
+- [rtl/arith/fpu_single_core.v](../../../rtl/arith/fpu_single_core.v): Module `fpu_single_core`, functions `round_inc`, `pack_rne`, `clz24`, `clz27`.
+- [rtl/stages/execute_stage.v](../../../rtl/stages/execute_stage.v): Combinational `int_to_float` (`FCVT.S.W[U]`), `FMV.W.X`, `FMV.X.W`, `FSGNJ*`, and `frm_i` selection (`alu_op_i == 7 ? frm_i : alu_op_i`).
 
 ## 5. Inputs and Outputs
 
@@ -48,9 +48,9 @@ Three-state FSM (`S_IDLE`, `S_CALC`, `S_DONE`):
 ## 7. Build, Run, and Test Independently
 
 ```sh
-iverilog -g2012 -Iintegration/modules/csr -s tb_fpu_edges -o reports/tb_fpu_edges.vvp integration/modules/arith/fpu_single_core.v tests/tb_fpu_edges.v && vvp reports/tb_fpu_edges.vvp
-iverilog -g2012 -Iintegration/modules/csr -s tb_fpu_vectors -o reports/tb_fpu_vectors.vvp integration/modules/arith/fpu_single_core.v tests/tb_fpu_vectors.v && vvp reports/tb_fpu_vectors.vvp
-iverilog -g2012 -Iintegration/modules/csr -s tb_pack_equivalence -o reports/tb_pack_equivalence.vvp integration/modules/arith/fpu_single_core.v tests/tb_pack_equivalence.v && vvp reports/tb_pack_equivalence.vvp
+iverilog -g2012 -Irtl/csr -s tb_fpu_edges -o reports/tb_fpu_edges.vvp rtl/arith/fpu_single_core.v tests/tb_fpu_edges.v && vvp reports/tb_fpu_edges.vvp
+iverilog -g2012 -Irtl/csr -s tb_fpu_vectors -o reports/tb_fpu_vectors.vvp rtl/arith/fpu_single_core.v tests/tb_fpu_vectors.v && vvp reports/tb_fpu_vectors.vvp
+iverilog -g2012 -Irtl/csr -s tb_pack_equivalence -o reports/tb_pack_equivalence.vvp rtl/arith/fpu_single_core.v tests/tb_pack_equivalence.v && vvp reports/tb_pack_equivalence.vvp
 ```
 
 ## 8. Test Coverage & Profiler Windows

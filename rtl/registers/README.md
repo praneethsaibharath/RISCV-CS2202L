@@ -1,10 +1,10 @@
 # Pipeline Boundary Registers (`registers/`)
 
-Return to [Root README](../../../README.md).
+Return to [Root README](../../README.md).
 
 ## 1. Purpose and Problem Solved
 
-`integration/modules/registers/` implements the four synchronous inter-stage pipeline registers (`if_id_reg`, `id_ex_reg`, `ex_mem_reg`, `mem_wb_reg`), providing clean reset, wrong-path/bubble flush, stall-hold semantics, and writeback operand snooping across multi-cycle stalls.
+`rtl/registers/` implements the four synchronous inter-stage pipeline registers (`if_id_reg`, `id_ex_reg`, `ex_mem_reg`, `mem_wb_reg`), providing clean reset, wrong-path/bubble flush, stall-hold semantics, and writeback operand snooping across multi-cycle stalls.
 
 ## 2. Internal Flow
 

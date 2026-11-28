@@ -14,14 +14,14 @@ A 5-stage pipelined RISC-V processor implementing **RV32IMF + Zicsr + Zbb**, com
 | **WB** | `writeback_stage.v` | Subword load sign/zero extension (`LB`/`LH`/`LW`/`LBU`/`LHU`), result mux, WB forwarding |
 
 ### Extensions & Microarchitecture
-- **M-Extension (`integration/modules/arith/`):**
+- **M-Extension (`rtl/arith/`):**
   - `multiplier_unit.v` — 1-cycle `MUL`, `MULH`, `MULHSU`, `MULHU` with runtime selection (`use_dsp_i`) between `multiplier_dsp.v` (Artix-7 DSP48E1) and `booth_radix4_multiplier.v` (Radix-4 Booth).
   - `divider_unit.v` — 32-cycle restoring `DIV`, `DIVU`, `REM`, `REMU` with 1-cycle bypass for divide-by-zero and signed overflow (`INT_MIN / -1`).
 - **Bit Manipulation Extension (`alu_zbb.v`):**
   - Single-cycle RV32I ALU plus 18 Zbb instructions (`andn`, `orn`, `xnor`, `clz`, `ctz`, `cpop`, `min`, `minu`, `max`, `maxu`, `sext.b`, `sext.h`, `zext.h`, `rol`, `ror`, `rori`, `orc.b`, `rev8`).
 - **Floating-Point Unit (`fpu_single_core.v` & `execute_stage.v`):**
   - Multi-cycle IEEE-754 single-precision `fadd.s`/`fsub.s` (5 cycles), `fmul.s` (4 cycles), and `fdiv.s` (15 cycles) with RNE rounding (`pack_rne`) and `NV`/`DZ`/`OF`/`UF`/`NX` flags, plus 1-cycle `fcvt.s.w`, `fcvt.s.wu`, `fmv.w.x`, `fmv.x.w`, and `fsgnj*`.
-- **Caches & Bus Arbiter (`integration/modules/cache/`):**
+- **Caches & Bus Arbiter (`rtl/cache/`):**
   - 2 KiB direct-mapped L1 I-cache (`icache_controller.v`) and write-through / no-write-allocate L1 D-cache (`dcache_controller.v`) behind a D-priority `mem_bus_arbiter.v`, with runtime bypass (`SW[13]=0`) enforcing a deterministic 9-stall + 1-service-cycle latency.
 - **Branch Prediction (`btb_branch_pred.v`):**
   - 32-entry direct-mapped BTB in IF with EX-stage resolution and `SW[9]` prediction bypass (`bp_bypass_i`) keeping EX recovery and training active for cycle/IPC comparisons.
@@ -42,17 +42,15 @@ A 5-stage pipelined RISC-V processor implementing **RV32IMF + Zicsr + Zbb**, com
 ├── requirements.txt                  # Python dependencies (customtkinter, pyserial, matplotlib)
 ├── CONTRIBUTING.md                   # Development conventions, firmware rebuild, and test notes
 │
-├── integration/
-│   ├── modules/                      # Synthesizable RV32IMF+Zbb processor RTL
-│   │   ├── core/                     # rv32imf_core wrapper & 5-stage pipeline_5stage
-│   │   ├── stages/                   # fetch, decode (+regfile), execute, memory, writeback
-│   │   ├── registers/                # if_id_reg, id_ex_reg (WB snoop), ex_mem_reg, mem_wb_reg
-│   │   ├── hazard/                   # Forwarding, load-use/math/cache interlocks, flushes
-│   │   ├── branch/                   # 32-entry BTB predictor
-│   │   ├── cache/                    # 2 KiB L1 I-cache, L1 D-cache, mem_bus_arbiter
-│   │   ├── arith/                    # alu_zbb, DSP/Booth multipliers, divider, FPU
-│   │   └── csr/                      # csr_perf_counters and opcode.vh definitions
-│   └── testbench/                    # Full-core integration testbench (tb_integrated_core.v)
+├── rtl/                              # Synthesizable RV32IMF+Zbb processor RTL
+│   ├── core/                         # rv32imf_core wrapper & 5-stage pipeline_5stage
+│   ├── stages/                       # fetch, decode (+regfile), execute, memory, writeback
+│   ├── registers/                    # if_id_reg, id_ex_reg (WB snoop), ex_mem_reg, mem_wb_reg
+│   ├── hazard/                       # Forwarding, load-use/math/cache interlocks, flushes
+│   ├── branch/                       # 32-entry BTB predictor
+│   ├── cache/                        # 2 KiB L1 I-cache, L1 D-cache, mem_bus_arbiter
+│   ├── arith/                        # alu_zbb, DSP/Booth multipliers, divider, FPU
+│   └── csr/                          # csr_perf_counters and opcode.vh definitions
 │
 ├── board/                            # Digilent Nexys A7-100T SoC top, I/O, UART, XDC, Vivado Tcl
 │   ├── nexys_a7_top.v
@@ -70,6 +68,7 @@ A 5-stage pipelined RISC-V processor implementing **RV32IMF + Zicsr + Zbb**, com
 │   └── Makefile
 │
 ├── tests/                            # Directed RTL/board testbenches, FPU vectors, Python verifiers
+│   └── core/                         # Full-core system testbench (tb_integrated_core.v)
 ├── tools/                            # Simulation runners, Yosys checks, ALU generator, packager
 ├── docs/                             # Architecture guides, specifications, and feature documentation
 │   └── features/                     # Deep module docs (ALU+Zbb, RV32M, RV32F, UART, dashboard)
@@ -105,13 +104,13 @@ A 5-stage pipelined RISC-V processor implementing **RV32IMF + Zicsr + Zbb**, com
 
 | Subsystem / Feature | Summary | Documentation |
 |---|---|---|
-| Processor Core Top | `rv32imf_core` and `pipeline_5stage` interconnect & trace snooping | [integration/modules/core/README.md](integration/modules/core/README.md) |
-| Pipeline Stages | Fetch, decode/regfile, execute mux, store alignment, load extension | [integration/modules/stages/README.md](integration/modules/stages/README.md) |
-| Pipeline Registers | Stall/flush boundary registers and held-EX WB snooping | [integration/modules/registers/README.md](integration/modules/registers/README.md) |
-| Hazard & Forwarding Unit | RAW forwarding, load-use/math/cache interlocks, flush hierarchy | [integration/modules/hazard/README.md](integration/modules/hazard/README.md) |
-| Branch Target Buffer | 32-entry BTB in IF with EX resolution and `SW[9]` bypass | [integration/modules/branch/README.md](integration/modules/branch/README.md) |
-| L1 Caches & Arbiter | 2 KiB I/D-caches (9-stall bypass contract) and D-priority arbiter | [integration/modules/cache/README.md](integration/modules/cache/README.md) |
-| CSR & Opcode Map | 64-bit performance/cache/branch CSRs, `fflags`/`frm`/`fcsr`, encodings | [integration/modules/csr/README.md](integration/modules/csr/README.md) |
+| Processor Core Top | `rv32imf_core` and `pipeline_5stage` interconnect & trace snooping | [rtl/core/README.md](rtl/core/README.md) |
+| Pipeline Stages | Fetch, decode/regfile, execute mux, store alignment, load extension | [rtl/stages/README.md](rtl/stages/README.md) |
+| Pipeline Registers | Stall/flush boundary registers and held-EX WB snooping | [rtl/registers/README.md](rtl/registers/README.md) |
+| Hazard & Forwarding Unit | RAW forwarding, load-use/math/cache interlocks, flush hierarchy | [rtl/hazard/README.md](rtl/hazard/README.md) |
+| Branch Target Buffer | 32-entry BTB in IF with EX resolution and `SW[9]` bypass | [rtl/branch/README.md](rtl/branch/README.md) |
+| L1 Caches & Arbiter | 2 KiB I/D-caches (9-stall bypass contract) and D-priority arbiter | [rtl/cache/README.md](rtl/cache/README.md) |
+| CSR & Opcode Map | 64-bit performance/cache/branch CSRs, `fflags`/`frm`/`fcsr`, encodings | [rtl/csr/README.md](rtl/csr/README.md) |
 | RV32I ALU + Zbb | Combinational base integer ALU and 18 single-cycle Zbb ops | [docs/features/alu-zbb/README.md](docs/features/alu-zbb/README.md) |
 | RV32M Mul & Div | Runtime-selectable DSP/Booth multiplier and 32-cycle restoring divider | [docs/features/rv32m-muldiv/README.md](docs/features/rv32m-muldiv/README.md) |
 | RV32F Single-Precision FPU | Multi-cycle IEEE-754 FPU (`pack_rne`, flags) and EX FP glue ops | [docs/features/rv32f-fpu/README.md](docs/features/rv32f-fpu/README.md) |

@@ -1,10 +1,10 @@
 # L1 Caches & Priority Memory Bus Arbiter (`cache/`)
 
-Return to [Root README](../../../README.md).
+Return to [Root README](../../README.md).
 
 ## 1. Purpose and Problem Solved
 
-`integration/modules/cache/` implements a 2 KiB direct-mapped L1 Instruction Cache (`icache_controller`), a 2 KiB direct-mapped write-through / no-write-allocate L1 Data Cache (`dcache_controller`), and a deadlock-free priority arbiter (`mem_bus_arbiter`) sharing a single synchronous backing RAM port, plus hardware cache-bypass mode (`SW[13]=0`) enforcing an identical deterministic 9-stall + 1-service-cycle latency contract.
+`rtl/cache/` implements a 2 KiB direct-mapped L1 Instruction Cache (`icache_controller`), a 2 KiB direct-mapped write-through / no-write-allocate L1 Data Cache (`dcache_controller`), and a deadlock-free priority arbiter (`mem_bus_arbiter`) sharing a single synchronous backing RAM port, plus hardware cache-bypass mode (`SW[13]=0`) enforcing an identical deterministic 9-stall + 1-service-cycle latency contract.
 
 ## 2. Internal Flow & Refill Timing
 
@@ -59,9 +59,9 @@ Under granted synchronous memory (`mem_grant == 1`), both caches deliver **9 sta
 ## 7. Build, Run, and Test Independently
 
 ```sh
-iverilog -g2012 -s tb_cache_latency -o reports/tb_cache_latency.vvp integration/modules/cache/dcache_controller.v integration/modules/cache/icache_controller.v tests/tb_cache_latency.v && vvp reports/tb_cache_latency.vvp
-iverilog -g2012 -s tb_cache_bypass_store -o reports/tb_cache_bypass_store.vvp integration/modules/cache/dcache_controller.v tests/tb_cache_bypass_store.v && vvp reports/tb_cache_bypass_store.vvp
-iverilog -g2012 -s tb_cache_toggle -o reports/tb_cache_toggle.vvp integration/modules/cache/dcache_controller.v tests/tb_cache_toggle.v && vvp reports/tb_cache_toggle.vvp
+iverilog -g2012 -s tb_cache_latency -o reports/tb_cache_latency.vvp rtl/cache/dcache_controller.v rtl/cache/icache_controller.v tests/tb_cache_latency.v && vvp reports/tb_cache_latency.vvp
+iverilog -g2012 -s tb_cache_bypass_store -o reports/tb_cache_bypass_store.vvp rtl/cache/dcache_controller.v tests/tb_cache_bypass_store.v && vvp reports/tb_cache_bypass_store.vvp
+iverilog -g2012 -s tb_cache_toggle -o reports/tb_cache_toggle.vvp rtl/cache/dcache_controller.v tests/tb_cache_toggle.v && vvp reports/tb_cache_toggle.vvp
 ```
 
 ## 8. Testbench Coverage

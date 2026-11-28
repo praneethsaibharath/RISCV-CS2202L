@@ -1,6 +1,6 @@
 # Hazard Detection & Data Forwarding Unit (`hazard/`)
 
-Return to [Root README](../../../README.md).
+Return to [Root README](../../README.md).
 
 ## 1. Purpose and Problem Solved
 
@@ -56,8 +56,8 @@ Combinational stall and flush equations (`hazard_unit.v` lines 108–118):
 
 Tested through `tb_integrated_core` and the 57 bare-metal checks in `avionics_demo.c` (`LW_ADD_INTERLOCK`, `LW_SW_INTERLOCK`, `FLW_FMUL_F0`):
 ```sh
-iverilog -g2012 -Iintegration/modules/csr -s tb_integrated_core -o reports/tb_integrated_core.vvp integration/modules/*/*.v integration/testbench/memory_model.v integration/testbench/tb_integrated_core.v
-(cd integration/testbench && vvp ../../reports/tb_integrated_core.vvp)
+iverilog -g2012 -Irtl/csr -s tb_integrated_core -o reports/tb_integrated_core.vvp rtl/*/*.v tests/core/memory_model.v tests/core/tb_integrated_core.v
+(cd tests/core && vvp ../../reports/tb_integrated_core.vvp)
 ```
 
 ## 8. Self-Check Hazard Cases (`avionics_demo.c`)

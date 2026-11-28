@@ -4,7 +4,7 @@ Return to [Root README](../../../README.md).
 
 ## 1. Purpose and Problem Solved
 
-`alu_zbb` ([integration/modules/arith/alu_zbb.v](../../../integration/modules/arith/alu_zbb.v)) combines the base RV32I integer ALU and all 18 implemented RV32 Zbb bit-manipulation operations into a single-cycle combinational execution unit (`0` stall cycles), eliminating multi-cycle software loops for endian conversion, bit counting, clamping, sign/zero extension, and rotations.
+`alu_zbb` ([rtl/arith/alu_zbb.v](../../../rtl/arith/alu_zbb.v)) combines the base RV32I integer ALU and all 18 implemented RV32 Zbb bit-manipulation operations into a single-cycle combinational execution unit (`0` stall cycles), eliminating multi-cycle software loops for endian conversion, bit counting, clamping, sign/zero extension, and rotations.
 
 ## 2. Internal Flow & Instruction Multiplexing
 
@@ -30,8 +30,8 @@ Purely combinational `always @(*)` block switched on `alu_op_i` (`funct3`), `imm
 
 ## 4. Key Files & Symbols
 
-- [integration/modules/arith/alu_zbb.v](../../../integration/modules/arith/alu_zbb.v): Module `alu_zbb` (`count_leading_zeros`, `count_trailing_zeros`, `count_ones`).
-- [integration/modules/csr/opcode.vh](../../../integration/modules/csr/opcode.vh): `FUNCT7_ZBB_*` and `IMM12_*` constants.
+- [rtl/arith/alu_zbb.v](../../../rtl/arith/alu_zbb.v): Module `alu_zbb` (`count_leading_zeros`, `count_trailing_zeros`, `count_ones`).
+- [rtl/csr/opcode.vh](../../../rtl/csr/opcode.vh): `FUNCT7_ZBB_*` and `IMM12_*` constants.
 
 ## 5. Inputs and Outputs
 
@@ -47,7 +47,7 @@ Purely combinational `always @(*)` block switched on `alu_op_i` (`funct3`), `imm
 
 ```sh
 python tools/generate_alu_audit.py
-iverilog -g2012 -Iintegration/modules/csr -s tb_alu_audit -o reports/tb_alu_audit.vvp integration/modules/arith/alu_zbb.v tests/tb_alu_audit.v
+iverilog -g2012 -Irtl/csr -s tb_alu_audit -o reports/tb_alu_audit.vvp rtl/arith/alu_zbb.v tests/tb_alu_audit.v
 vvp reports/tb_alu_audit.vvp
 ```
 Also covered by `tb_integer_edges`, `tb_integrated_core`, and `tb_zbb_observer`.

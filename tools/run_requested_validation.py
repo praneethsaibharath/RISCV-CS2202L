@@ -5,10 +5,10 @@ root=Path(__file__).resolve().parents[1];os.chdir(root)
 spec=importlib.util.spec_from_file_location('dashboard_tests',root/'tests/test_dashboard.py')
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 iv=os.environ.get('IVERILOG','iverilog');vvp=os.environ.get('VVP','vvp')
-flags=['-g2012','-Iintegration/modules/csr']
+flags=['-g2012','-Irtl/csr']
 if os.environ.get('IVERILOG_BASE'):flags+=['-B',os.environ['IVERILOG_BASE']]
 out=root/'reports/requested_changes';out.mkdir(exist_ok=True)
-files=list(map(str,Path('integration/modules').rglob('*.v')))+list(map(str,Path('board').glob('*.v')))
+files=list(map(str,Path('rtl').rglob('*.v')))+list(map(str,Path('board').glob('*.v')))
 exe=str(out/'board.vvp')
 subprocess.run([iv,*flags,'-s','tb_board_full','-o',exe,*files,'tests/tb_board_full.v'],check=True)
 history={};counts={}

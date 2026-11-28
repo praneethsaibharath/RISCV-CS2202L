@@ -1,10 +1,10 @@
-# Processor Core Integration (`core/`)
+# Processor Core Top (`core/`)
 
-Return to [Root README](../../../README.md).
+Return to [Root README](../../README.md).
 
 ## 1. Purpose and Problem Solved
 
-`integration/modules/core/` connects the five pipeline stages, four pipeline boundary registers, hazard/forwarding unit, branch target buffer, L1 instruction and data caches, memory bus arbiter, execution units, and hardware performance counters into a single synthesizable RV32IMF + Zicsr + Zbb processor core (`rv32imf_core` wrapping `pipeline_5stage`).
+`rtl/core/` connects the five pipeline stages, four pipeline boundary registers, hazard/forwarding unit, branch target buffer, L1 instruction and data caches, memory bus arbiter, execution units, and hardware performance counters into a single synthesizable RV32IMF + Zicsr + Zbb processor core (`rv32imf_core` wrapping `pipeline_5stage`).
 
 ## 2. Internal Flow (Step by Step)
 
@@ -55,16 +55,16 @@ Instantiates `fetch_stage`, `decode_stage`, `execute_stage`, `memory_stage`, `wr
 
 ## 7. Build, Run, and Test Independently
 
-Compile and run the full-core integration testbench (from repo root):
+Compile and run the full-core system testbench (from repo root):
 ```sh
-iverilog -g2012 -Iintegration/modules/csr -s tb_integrated_core -o reports/tb_integrated_core.vvp integration/modules/*/*.v integration/testbench/memory_model.v integration/testbench/tb_integrated_core.v
-(cd integration/testbench && vvp ../../reports/tb_integrated_core.vvp)
+iverilog -g2012 -Irtl/csr -s tb_integrated_core -o reports/tb_integrated_core.vvp rtl/*/*.v tests/core/memory_model.v tests/core/tb_integrated_core.v
+(cd tests/core && vvp ../../reports/tb_integrated_core.vvp)
 ```
 Also covered by `tb_zbb_observer` and `tb_firmware` via `python tools/run_tests.py`.
 
-## 8. Integration Program Coverage
+## 8. Test Program Coverage
 
-`tb_integrated_core` executes [integration_prog.S](../../testbench/integration_prog.S) against [memory_model.v](../../testbench/memory_model.v) and checks 19 register/CSR writeback assertions spanning integer ALU, RV32M (`mul`/`div`), Zbb (`clz`/`cpop`/`max`/`min`/`andn`), IEEE-754 FPU (`fadd.s`/`fmul.s`, `rd=x44..x48` for `f12..f16`), D-cache `sw`/`lw`, BTB taken-branch prediction, and hardware CSR counters (`cycle`, `instret`, `hpmcounter5`, `hpmcounter7`).
+`tb_integrated_core` executes [integration_prog.S](../../tests/core/integration_prog.S) against [memory_model.v](../../tests/core/memory_model.v) and checks 19 register/CSR writeback assertions spanning integer ALU, RV32M (`mul`/`div`), Zbb (`clz`/`cpop`/`max`/`min`/`andn`), IEEE-754 FPU (`fadd.s`/`fmul.s`, `rd=x44..x48` for `f12..f16`), D-cache `sw`/`lw`, BTB taken-branch prediction, and hardware CSR counters (`cycle`, `instret`, `hpmcounter5`, `hpmcounter7`).
 
 ## 9. Design Decisions & Trade-Offs
 

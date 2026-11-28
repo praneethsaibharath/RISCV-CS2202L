@@ -1,6 +1,6 @@
 # Branch Target Buffer & Prediction Bypass (`branch/`)
 
-Return to [Root README](../../../README.md).
+Return to [Root README](../../README.md).
 
 ## 1. Purpose and Problem Solved
 
@@ -50,7 +50,7 @@ Return to [Root README](../../../README.md).
 ## 7. Build, Run, and Test Independently
 
 ```sh
-iverilog -g2012 -Iintegration/modules/csr -s tb_bp_bypass -o reports/tb_bp_bypass.vvp integration/modules/stages/fetch_stage.v integration/modules/branch/btb_branch_pred.v tests/tb_bp_bypass.v
+iverilog -g2012 -Irtl/csr -s tb_bp_bypass -o reports/tb_bp_bypass.vvp rtl/stages/fetch_stage.v rtl/branch/btb_branch_pred.v tests/tb_bp_bypass.v
 vvp reports/tb_bp_bypass.vvp
 ```
 Full firmware prediction ON vs. BYPASS simulations:

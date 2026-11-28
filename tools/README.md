@@ -10,7 +10,7 @@ Return to [Root README](../README.md).
 
 1. **Firmware Conversion (`bin_to_mem.py`):** Invoked by [firmware/Makefile](../firmware/Makefile) to pad `firmware/avionics_demo.bin` to `65,536` bytes and emit 16,384 32-bit little-endian hex words to [avionics_demo.mem](../avionics_demo.mem).
 2. **Test Vector Generation (`generate_alu_audit.py`):** Deterministically emits 1,920 self-checking stimulus lines (`80` seeded random pairs x `24` ALU/Zbb operations) into [tests/tb_alu_audit.v](../tests/tb_alu_audit.v).
-3. **Simulation Orchestration (`run_tests.py`, `run_board_tests.py`, `run_requested_validation.py`, `run_timing_validation.py`):** Compiles Verilog sources with `iverilog -g2012 -Iintegration/modules/csr`, runs `vvp`, writes `.vvp`/`.log` artifacts under `reports/`, and feeds transcripts into `DashboardTest().model()` (`dashboard.py`) and `tests/check_profiles.py`.
+3. **Simulation Orchestration (`run_tests.py`, `run_board_tests.py`, `run_requested_validation.py`, `run_timing_validation.py`):** Compiles Verilog sources with `iverilog -g2012 -Irtl/csr`, runs `vvp`, writes `.vvp`/`.log` artifacts under `reports/`, and feeds transcripts into `DashboardTest().model()` (`dashboard.py`) and `tests/check_profiles.py`.
 4. **Offline Validation & Packaging (`verify_requested_results.py`, `package.py`):** Re-checks generated `reports/requested_changes/` logs against `HostGoldenModel`, or hashes project files into `MANIFEST_SHA256.json` and builds a CRC-checked ZIP archive.
 
 ## 3. Key Algorithms & Data Structures
@@ -43,7 +43,7 @@ Return to [Root README](../README.md).
 
 ## 6. Dependencies & Interactions
 
-- All scripts resolve `root = Path(__file__).resolve().parents[1]` and expect execution with repository paths under `integration/`, `board/`, `tests/`, `reports/`, and `dashboard.py`.
+- All scripts resolve `root = Path(__file__).resolve().parents[1]` and expect execution with repository paths under `rtl/`, `board/`, `tests/`, `reports/`, and `dashboard.py`.
 - `verify_requested_results.py`, `run_requested_validation.py`, and `run_timing_validation.py` load [tests/test_dashboard.py](../tests/test_dashboard.py) (which imports `dashboard.py` and its Python dependencies).
 
 ## 7. Build, Run, and Test Independently

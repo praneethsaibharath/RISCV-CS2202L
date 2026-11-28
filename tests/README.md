@@ -1,15 +1,15 @@
-# Verification Suite & Testbenches (`tests/` & `integration/testbench/`)
+# Verification Suite & Testbenches (`tests/` & `tests/core/`)
 
 Return to [Root README](../README.md).
 
 ## 1. Purpose and Problem Solved
 
-The verification suite validates the processor core, arithmetic units, caches, branch predictor, UART trace transport, board top wrapper, bare-metal firmware, and Python host parser across isolated unit benches, full-system RTL integration, differential FPU vectors, and multi-mode UART simulations.
+The verification suite validates the processor core, arithmetic units, caches, branch predictor, UART trace transport, board top wrapper, bare-metal firmware, and Python host parser across isolated unit benches, full-core RTL tests, differential FPU vectors, and multi-mode UART simulations.
 
 ## 2. Test Layers & Flow
 
 1. **Unit & Subsystem RTL Testbenches (`tests/tb_*.v`):** Exercise individual Verilog modules (`alu_zbb`, `fpu_single_core`, `multiplier_unit`, `divider_unit`, `icache_controller`, `dcache_controller`, `fetch_stage`+`btb_branch_pred`, `uart_tx`, `uart_trace_transport`, `nexys_a7_io_controller`, and `pipeline_5stage` Zbb observer).
-2. **Full-Core Integration Testbench ([integration/testbench/tb_integrated_core.v](../integration/testbench/tb_integrated_core.v)):** Loads [integration_prog.hex](../integration/testbench/integration_prog.hex) (assembled from [integration_prog.S](../integration/testbench/integration_prog.S)) into [memory_model.v](../integration/testbench/memory_model.v) and checks 19 architectural/CSR writeback outcomes on `rv32imf_core`.
+2. **Full-Core System Testbench ([tests/core/tb_integrated_core.v](core/tb_integrated_core.v)):** Loads [integration_prog.hex](core/integration_prog.hex) (assembled from [integration_prog.S](core/integration_prog.S)) into [memory_model.v](core/memory_model.v) and checks 19 architectural/CSR writeback outcomes on `rv32imf_core`.
 3. **Core-Level Firmware Simulation ([tests/tb_firmware.v](tb_firmware.v)):** Instantiates `rv32imf_core` with a 64 KiB RAM preloaded from [avionics_demo.mem](../avionics_demo.mem) and captures MMIO UART writes (`+SW=`, `+LOG=`, `+TRACE`, `+SW_CYCLE=`, `+SW_LATER=`) directly without baud delay.
 4. **Board-Level UART/Clock-Gate Simulation ([tb_board.v](tb_board.v), [tb_board_verbose.v](tb_board_verbose.v), [tb_board_full.v](tb_board_full.v)):** Instantiates `nexys_a7_top` with accelerated UART bit periods (`UART_DIV_CLOCK` / `BIT_NS`) and decodes physical `UART_TXD_IN` serial waveforms bit-by-bit.
 5. **Host Reference & Transcript Verifiers (`tests/*.py`):** Run 29 headless `dashboard.py` unit tests and cross-check simulated UART logs against `HostGoldenModel` and expected profiler latencies.
@@ -23,7 +23,7 @@ The verification suite validates the processor core, arithmetic units, caches, b
 
 | File | Target / Scope |
 |---|---|
-| [integration/testbench/tb_integrated_core.v](../integration/testbench/tb_integrated_core.v) | `rv32imf_core` + `memory_model` + `integration_prog.hex` (19 checks) |
+| [tests/core/tb_integrated_core.v](core/tb_integrated_core.v) | `rv32imf_core` + `memory_model` + `integration_prog.hex` (19 checks) |
 | [tb_bp_bypass.v](tb_bp_bypass.v) | `fetch_stage` + `btb_branch_pred` prediction, `SW[9]` bypass, stalled recovery |
 | [tb_fpu_edges.v](tb_fpu_edges.v) | 12 directed IEEE-754 result + `flags_o` tests |
 | [tb_fpu_vectors.v](tb_fpu_vectors.v) | 2,784 differential NumPy `float32` vectors |
@@ -85,6 +85,6 @@ python tests/check_profiles.py reports/uart_6032.log
 
 ## 10. Known Limitations & Edge Cases
 
-- `tb_integrated_core` must run with working directory `integration/testbench` because `$readmemh("integration_prog.hex", ...)` uses a relative filename (`tools/run_tests.py` handles `cwd='integration/testbench'`).
+- `tb_integrated_core` must run with working directory `tests/core` because `$readmemh("integration_prog.hex", ...)` uses a relative filename (`tools/run_tests.py` handles `cwd='tests/core'`).
 - `tb_firmware` and `tb_board*` must run from the repository root so `$readmemh("avionics_demo.mem", ...)` resolves.
 - `tests/verify_board_transcript.py`, `tests/verify_transcripts.py`, and `tests/check_profiles.py` operate on `.log` transcripts written under `reports/` (gitignored; generate them first using `tools/run_board_tests.py` or `tests/run_modes.py`).

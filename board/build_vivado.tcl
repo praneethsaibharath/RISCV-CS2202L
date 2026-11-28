@@ -11,12 +11,12 @@ set project_dir [file join build vivado_${frequency_tag}mhz]
 set report_dir [file join build reports_${frequency_tag}mhz]
 file mkdir $report_dir
 create_project -force avionics $project_dir -part xc7a100tcsg324-1
-set sources [glob integration/modules/*/*.v]
+set sources [glob rtl/*/*.v]
 add_files $sources
 add_files [glob board/*.v]
 add_files avionics_demo.mem
 set_property file_type {Memory Initialization Files} [get_files avionics_demo.mem]
-set_property include_dirs [list [file normalize integration/modules/csr]] [current_fileset]
+set_property include_dirs [list [file normalize rtl/csr]] [current_fileset]
 set_property verilog_define {SYNTHESIS} [current_fileset]
 set_property top nexys_a7_top [current_fileset]
 set_property generic "SYSTEM_CLOCK_HZ=$system_hz" [current_fileset]

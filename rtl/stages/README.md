@@ -1,10 +1,10 @@
 # Pipeline Stages (`stages/`)
 
-Return to [Root README](../../../README.md).
+Return to [Root README](../../README.md).
 
 ## 1. Purpose and Problem Solved
 
-`integration/modules/stages/` implements the five functional stages of the in-order processor (`fetch_stage`, `decode_stage`, `execute_stage`, `memory_stage`, `writeback_stage`), separating instruction fetch/prediction, instruction decode & banked register access, multi-unit execution, store byte-strobe formatting, and subword load extension.
+`rtl/stages/` implements the five functional stages of the in-order processor (`fetch_stage`, `decode_stage`, `execute_stage`, `memory_stage`, `writeback_stage`), separating instruction fetch/prediction, instruction decode & banked register access, multi-unit execution, store byte-strobe formatting, and subword load extension.
 
 ## 2. Internal Flow
 
@@ -51,7 +51,7 @@ Return to [Root README](../../../README.md).
 
 - **Branch prediction & bypass unit test (`fetch_stage`):**
   ```sh
-  iverilog -g2012 -Iintegration/modules/csr -s tb_bp_bypass -o reports/tb_bp_bypass.vvp integration/modules/stages/fetch_stage.v integration/modules/branch/btb_branch_pred.v tests/tb_bp_bypass.v
+  iverilog -g2012 -Irtl/csr -s tb_bp_bypass -o reports/tb_bp_bypass.vvp rtl/stages/fetch_stage.v rtl/branch/btb_branch_pred.v tests/tb_bp_bypass.v
   vvp reports/tb_bp_bypass.vvp
   ```
 - **All stages together:** Tested via `tb_integrated_core` and `tb_firmware` (`python tools/run_tests.py`).

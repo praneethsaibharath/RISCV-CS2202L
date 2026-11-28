@@ -31,10 +31,10 @@ This subsystem implements the complete **RV32M** integer multiplication and divi
 
 | File | Module | Role |
 |---|---|---|
-| [multiplier_unit.v](../../../integration/modules/arith/multiplier_unit.v) | `multiplier_unit` | Signedness decode, `use_dsp_sel` mux, upper/lower 32-bit select |
-| [multiplier_dsp.v](../../../integration/modules/arith/multiplier_dsp.v) | `multiplier_dsp` | 33x33 signed multiplier with `(* use_dsp = "yes" *)` |
-| [booth_radix4_multiplier.v](../../../integration/modules/arith/booth_radix4_multiplier.v) | `booth_radix4_multiplier` | Pure-RTL 17-slice Radix-4 Booth multiplier |
-| [divider_unit.v](../../../integration/modules/arith/divider_unit.v) | `divider_unit` | 32-cycle restoring divider + 1-cycle RISC-V corner-case bypass |
+| [multiplier_unit.v](../../../rtl/arith/multiplier_unit.v) | `multiplier_unit` | Signedness decode, `use_dsp_sel` mux, upper/lower 32-bit select |
+| [multiplier_dsp.v](../../../rtl/arith/multiplier_dsp.v) | `multiplier_dsp` | 33x33 signed multiplier with `(* use_dsp = "yes" *)` |
+| [booth_radix4_multiplier.v](../../../rtl/arith/booth_radix4_multiplier.v) | `booth_radix4_multiplier` | Pure-RTL 17-slice Radix-4 Booth multiplier |
+| [divider_unit.v](../../../rtl/arith/divider_unit.v) | `divider_unit` | 32-cycle restoring divider + 1-cycle RISC-V corner-case bypass |
 
 ## 5. Inputs and Outputs
 
@@ -49,7 +49,7 @@ This subsystem implements the complete **RV32M** integer multiplication and divi
 ## 7. Build, Run, and Test Independently
 
 ```sh
-iverilog -g2012 -Iintegration/modules/csr -s tb_integer_edges -o reports/tb_integer_edges.vvp integration/modules/arith/*.v tests/tb_integer_edges.v
+iverilog -g2012 -Irtl/csr -s tb_integer_edges -o reports/tb_integer_edges.vvp rtl/arith/*.v tests/tb_integer_edges.v
 vvp reports/tb_integer_edges.vvp
 ```
 

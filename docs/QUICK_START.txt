@@ -19,7 +19,7 @@ Run all commands from the extracted project root. Tools must be on PATH.
 Use a shell with Make available for firmware compilation.
 
 CODES
-- all codes used are under integration folder
+- processor RTL is under rtl/ and Nexys A7 board sources are under board/
 
 1. INSTALL DASHBOARD DEPENDENCIES
    python -m pip install -r requirements.txt

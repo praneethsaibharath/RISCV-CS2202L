@@ -1,10 +1,10 @@
 # CSR Performance Counters & Opcode Definitions (`csr/`)
 
-Return to [Root README](../../../README.md).
+Return to [Root README](../../README.md).
 
 ## 1. Purpose and Problem Solved
 
-`integration/modules/csr/` centralizes RISC-V instruction/control encodings (`opcode.vh`) and implements passive 64-bit hardware performance monitoring counters, floating-point status/rounding CSRs, and writeback/hit telemetry CSRs (`csr_perf_counters`).
+`rtl/csr/` centralizes RISC-V instruction/control encodings (`opcode.vh`) and implements passive 64-bit hardware performance monitoring counters, floating-point status/rounding CSRs, and writeback/hit telemetry CSRs (`csr_perf_counters`).
 
 ## 2. Internal Flow & CSR Register Map
 
@@ -34,7 +34,7 @@ Return to [Root README](../../../README.md).
 | `0xC09` | `dhits` (custom) | `dhits_i[31:0]` from `dcache_controller` | R/O |
 | `0xC0A` | `ihits` (custom) | `ihits_i[31:0]` from `icache_controller` | R/O |
 
-> **Important comment discrepancy:** Comments in [opcode.vh](opcode.vh) lines 131–135 mislabel `CSR_HPMCOUNTER3..7` (e.g., listing `0xC03` as stall cycles). The actual RTL in [csr_perf_counters.v](csr_perf_counters.v) (lines 143–152), firmware [avionics_demo.c](../../../firmware/avionics_demo.c), and [tb_integrated_core.v](../../testbench/tb_integrated_core.v) all use the mapping in the table above (`0xC03` = D-misses, `0xC04` = I-misses, `0xC05` = stalls, `0xC06` = mispredicts, `0xC07` = branches).
+> **Important comment discrepancy:** Comments in [opcode.vh](opcode.vh) lines 131–135 mislabel `CSR_HPMCOUNTER3..7` (e.g., listing `0xC03` as stall cycles). The actual RTL in [csr_perf_counters.v](csr_perf_counters.v) (lines 143–152), firmware [avionics_demo.c](../../firmware/avionics_demo.c), and [tb_integrated_core.v](../../tests/core/tb_integrated_core.v) all use the mapping in the table above (`0xC03` = D-misses, `0xC04` = I-misses, `0xC05` = stalls, `0xC06` = mispredicts, `0xC07` = branches).
 
 ## 3. Key Algorithms & Data Structures
 
@@ -55,7 +55,7 @@ Return to [Root README](../../../README.md).
 
 ## 6. Dependencies & Interactions
 
-- `opcode.vh` is included via `` `include "opcode.vh" `` (requiring `-Iintegration/modules/csr` in `iverilog` / `yosys` / Vivado `include_dirs`) by `pipeline_5stage`, `decode_stage`, `execute_stage`, `memory_stage`, `writeback_stage`, `if_id_reg`, `hazard_unit`, `alu_zbb`, `divider_unit`, `fpu_single_core`, and `csr_perf_counters`.
+- `opcode.vh` is included via `` `include "opcode.vh" `` (requiring `-Irtl/csr` in `iverilog` / `yosys` / Vivado `include_dirs`) by `pipeline_5stage`, `decode_stage`, `execute_stage`, `memory_stage`, `writeback_stage`, `if_id_reg`, `hazard_unit`, `alu_zbb`, `divider_unit`, `fpu_single_core`, and `csr_perf_counters`.
 
 ## 7. Build, Run, and Test Independently
 

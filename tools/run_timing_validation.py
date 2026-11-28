@@ -2,9 +2,9 @@ from pathlib import Path
 import os,sys,subprocess,concurrent.futures
 root=Path(__file__).resolve().parents[1];os.chdir(root)
 iv=os.environ.get('IVERILOG','iverilog');vvp=os.environ.get('VVP','vvp')
-flags=['-g2012','-Iintegration/modules/csr']
+flags=['-g2012','-Irtl/csr']
 if os.environ.get('IVERILOG_BASE'):flags+=['-B',os.environ['IVERILOG_BASE']]
-files=list(map(str,Path('integration/modules').rglob('*.v')))+list(map(str,Path('board').glob('*.v')))
+files=list(map(str,Path('rtl').rglob('*.v')))+list(map(str,Path('board').glob('*.v')))
 def run(hz):
  stem=f'reports/timing_board_{hz}';exe=stem+'.vvp'
  subprocess.run([iv,*flags,'-s','tb_board_full',f'-Ptb_board_full.SYS_HZ={hz}','-o',exe,*files,'tests/tb_board_full.v'],check=True)

@@ -51,7 +51,7 @@ Return to [Root README](../README.md).
 
 ## 6. Dependencies & Interactions
 
-- Instantiates `rv32imf_core` ([integration/modules/core/rv32imf_core.v](../integration/modules/core/rv32imf_core.v)), `uart_trace_transport`, and `nexys_a7_io_controller`.
+- Instantiates `rv32imf_core` ([rtl/core/rv32imf_core.v](../rtl/core/rv32imf_core.v)), `uart_trace_transport`, and `nexys_a7_io_controller`.
 - Reads [avionics_demo.mem](../avionics_demo.mem) from the project root (`build_vivado.tcl` `cd`s to project root and adds `avionics_demo.mem` as a Memory Initialization File).
 
 ## 7. Build, Run, and Test Independently
