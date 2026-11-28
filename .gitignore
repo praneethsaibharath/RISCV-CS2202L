@@ -31,23 +31,16 @@ checkpoints/
 reports/user_vivado_build_log.txt
 reports/user_routed_timing_report.rpt
 
-# Generated traces and large/superseded UART or Yosys dumps in reports/
-# Keep curated reports/*.md, *.patch, summary/mode logs, and one sample trace.
+# Generated traces, simulation logs, patches, and text outputs under reports/
+# (Test runners recreate reports/*.vvp and *.log locally; keep curated reports/*.md)
+reports/*.log
 reports/*.trace
+reports/*.patch
+reports/*.txt
+reports/**/*.log
 reports/**/*.trace
-!reports/requested_changes/uart_6032.log.trace
-reports/firmware_trace.log
-reports/yosys_*.log
-reports/board_full_uart.log
-reports/board_uart.log
-reports/firmware_uart.log
-reports/viva_audit_flight_uart.log
-reports/selftest_flight.log
-reports/profiler_v2.log
-reports/uart_*.log
-reports/timing_board_*_uart.log
-reports/requested_changes/board_*_uart.log
-reports/requested_changes/dashboard_*.log
+reports/**/*.patch
+reports/**/*.txt
 
 # OS and editor metadata
 .DS_Store

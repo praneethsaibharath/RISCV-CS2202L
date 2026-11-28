@@ -1,2 +1,0 @@
-ZBB OBSERVER PASS checks=25
-tests/tb_zbb_observer.v:26: $finish called at 25000 (1ps)

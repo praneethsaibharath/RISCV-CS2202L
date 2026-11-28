@@ -1,2 +1,0 @@
-CACHE BYPASS PASS: store=10 cycles, one write; load=10 cycles, correct data
-work/tests/tb_cache_bypass_store.v:22: $finish called at 230000 (1ps)

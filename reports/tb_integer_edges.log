@@ -1,2 +1,0 @@
-INTEGER EDGE PASS checks=16
-tests/tb_integer_edges.v:33: $finish called at 260000 (1ps)

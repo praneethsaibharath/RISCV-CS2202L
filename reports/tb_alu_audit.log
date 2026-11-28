@@ -1,2 +1,0 @@
-ALU AUDIT cases=1920 failures=0
-tests/tb_alu_audit.v:1922: $finish called at 1920000 (1ps)
