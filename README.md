@@ -40,7 +40,7 @@ A 5-stage pipelined RISC-V processor implementing **RV32IMF + Zicsr + Zbb**, com
 ├── avionics_demo.mem                 # 64 KiB little-endian hex BRAM initialization image
 ├── dashboard.py                      # Host UART telemetry visualizer & golden-model verifier
 ├── requirements.txt                  # Python dependencies (customtkinter, pyserial, matplotlib)
-├── CONTRIBUTING.md                   # Coding, build, and test contribution guidelines
+├── CONTRIBUTING.md                   # Development conventions, firmware rebuild, and test notes
 │
 ├── integration/
 │   ├── modules/                      # Synthesizable RV32IMF+Zbb processor RTL
@@ -197,6 +197,6 @@ Additional project references in `docs/`:
 - **Scoped RV32F instruction & rounding support:** Implements `fadd.s`, `fsub.s`, `fmul.s`, `fdiv.s`, `fcvt.s.w[u]`, `fmv.w.x`, `fmv.x.w`, and `fsgnj*`. `FMUL.S` and `FDIV.S` use `pack_rne` (RNE rounding); `fsqrt.s`, `fmadd.s`, `fcvt.w.s`, and `feq.s`/`flt.s`/`fle.s` raise `illegal_inst_o`.
 - **No machine trap pipeline:** `decode_stage` flags `illegal_inst_o` and `csr_perf_counters` exposes counters (`0xC00`–`0xC0A`) plus FP CSRs (`0x001`–`0x003`), without `mtvec`/`mepc`/`mcause` trap handling.
 
-## Contributing
+## Development Notes
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for code formatting, RTL/firmware coherence checks, and simulation guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for formatting conventions, RTL/firmware build coherence, and test commands.
