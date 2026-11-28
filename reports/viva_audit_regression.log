@@ -1,0 +1,17 @@
+tb_integrated_core PASS
+tb_fpu_edges PASS
+tb_fpu_vectors PASS
+tb_pack_equivalence PASS
+tb_integer_edges PASS
+tb_cache_bypass_store PASS
+tb_cache_toggle PASS
+tb_cache_latency PASS
+tb_trace_transport PASS
+tb_uart PASS
+tb_display PASS
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+Board wrapper elaboration PASS

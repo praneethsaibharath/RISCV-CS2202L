@@ -1,0 +1,2 @@
+CACHE LATENCY PASS: I/D cold and bypass, all four word offsets: 9 stalls + 1 service = 10 occupancy; four bypass accesses = 36 stalls
+tests/tb_cache_latency.v:27: $finish called at 1040000 (1ps)

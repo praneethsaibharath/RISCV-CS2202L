@@ -1,0 +1,2 @@
+FULL BOARD PASS: 100 CSV packets, 57 self-tests, 1200 hardware traces; DEMO_COMPLETE and RTL LED[0] output observed
+tests/tb_board_full.v:30: $finish called at 86873685000 (1ps)

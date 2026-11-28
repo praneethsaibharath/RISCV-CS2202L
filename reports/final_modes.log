@@ -1,0 +1,4 @@
+SW=2032 exit=0 packets=100 FPU/Zbb_mismatches=0 complete=True
+SW=0032 exit=0 packets=100 FPU/Zbb_mismatches=0 complete=True
+SW=6032 exit=0 packets=100 FPU/Zbb_mismatches=0 complete=True
+SW=a032 exit=0 packets=100 FPU/Zbb_mismatches=0 complete=True

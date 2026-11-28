@@ -1,0 +1,10 @@
+uart_2032.log: PASS all 100 independent packet checks, 57 self-tests; cycles=287423, retired=243649, IPC=0.847702, changed=0
+uart_2232.log: PASS all 100 independent packet checks, 57 self-tests; cycles=353185, retired=243649, IPC=0.689862, changed=0
+uart_6032.log: PASS all 100 independent packet checks, 57 self-tests; cycles=288058, retired=243929, IPC=0.846805, changed=0
+uart_6232.log: PASS all 100 independent packet checks, 57 self-tests; cycles=353820, retired=243929, IPC=0.689416, changed=0
+uart_0032.log: PASS all 100 independent packet checks, 57 self-tests; cycles=2823469, retired=243650, IPC=0.086295, changed=0
+uart_0232.log: PASS all 100 independent packet checks, 57 self-tests; cycles=2889231, retired=243650, IPC=0.084330, changed=0
+uart_a032.log: PASS all 100 independent packet checks, 57 self-tests; cycles=318741, retired=258349, IPC=0.810530, changed=0
+uart_a232.log: PASS all 100 independent packet checks, 57 self-tests; cycles=387103, retired=258349, IPC=0.667391, changed=0
+uart_e203.log: PASS all 100 independent packet checks, 57 self-tests; cycles=347776, retired=242857, IPC=0.698314, changed=0
+late_profiler_uart.log: PASS all 100 independent packet checks, 57 self-tests; cycles=287980, retired=244025, IPC=0.847368, changed=1

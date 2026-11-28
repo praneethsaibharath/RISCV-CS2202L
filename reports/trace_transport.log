@@ -1,0 +1,2 @@
+TRACE TRANSPORT PASS: seven distinct core snapshots and one intact CSV line, no byte interleaving
+work/tests/tb_trace_transport.v:21: $finish called at 3885790000 (1ps)

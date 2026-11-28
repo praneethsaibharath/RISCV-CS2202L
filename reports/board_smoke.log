@@ -1,0 +1,2 @@
+BOARD PASS: 67 hardware traces then one intact firmware CSV line through real UART
+work/tests/tb_board.v:20: $finish called at 37564805000 (1ps)

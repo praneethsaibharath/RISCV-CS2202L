@@ -1,0 +1,2 @@
+VERBOSE BOARD PASS: 32 consecutive actual core cycles, UART backpressure preserves every cycle
+work/tests/tb_board_verbose.v:18: $finish called at 2083315000 (1ps)

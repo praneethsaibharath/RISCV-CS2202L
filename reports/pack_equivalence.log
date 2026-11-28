@@ -1,0 +1,2 @@
+PACK EQUIVALENCE PASS: 20000 magnitudes/exponents with result and exception bits identical
+work/tests/tb_pack_equivalence.v:49: $finish called at 0 (1ps)

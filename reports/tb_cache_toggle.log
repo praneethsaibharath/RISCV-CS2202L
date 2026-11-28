@@ -1,0 +1,2 @@
+CACHE TOGGLE PASS: bypass store invalidates stale line; active refill preserves sampled bypass mode
+tests/tb_cache_toggle.v:21: $finish called at 450000 (1ps)

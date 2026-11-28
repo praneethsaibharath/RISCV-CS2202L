@@ -1,0 +1,2 @@
+FIRMWARE COMPLETE cycles=292695
+tests/tb_firmware.v:36: $finish called at 5853990000 (1ps)

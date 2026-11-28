@@ -1,0 +1,2 @@
+DISPLAY PASS: all eight PC nibbles, active-low anodes and LED event hold
+work/tests/tb_display.v:13: $finish called at 200000 (1ps)

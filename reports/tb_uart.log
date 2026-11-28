@@ -1,0 +1,2 @@
+UART PASS: 115200 baud at 50 MHz, byte A5, start/data/stop
+tests/tb_uart.v:12: $finish called at 86850000 (1ps)
