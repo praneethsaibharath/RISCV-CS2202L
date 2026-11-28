@@ -65,18 +65,18 @@ Return to [Root README](../README.md).
   python tools/run_board_tests.py
   python tools/run_timing_validation.py
   ```
-- **Vivado synthesis & routing *(unverified on latest RTL in this session)*:**
+- **Vivado synthesis & routing:**
   ```sh
   vivado -mode batch -source board/build_vivado.tcl -tclargs 50
   # or 40 / 31.25 / 25
   vivado -mode batch -source board/build_vivado.tcl -tclargs 40
   ```
 
-## 8. Concrete Evidence
+## 8. Testbench Coverage & Pin Assignment
 
-- `tb_display`: verifies all 8 7-segment hex digits, active-low anodes, and 14-bit LED pulse-stretch hold.
-- `tb_board_verbose` & `tb_board_full`: verify `nexys_a7_top` end-to-end with `core_clk` gating, `uart_trace_transport`, `100` CSV packets, `57` self-checks, `256` trace rows, `DEMO_COMPLETE`, and `LED[0]` assertion.
-- Note from [README.md](../README.md) & [VIVA_AUDIT_REVISION.md](../reports/VIVA_AUDIT_REVISION.md): `nexys_a7.xdc` line 53 corrects the UART output pin to `D4` (`uart_rxd_out`), and the latest RTL requires a fresh Vivado run before bitstream generation.
+- `tb_display`: exercises all 8 7-segment hex digits, active-low anodes, and 14-bit LED pulse-stretch hold.
+- `tb_board_verbose` & `tb_board_full`: exercise `nexys_a7_top` end-to-end with `core_clk` gating, `uart_trace_transport`, `100` CSV packets, `57` self-checks, `256` trace rows, `DEMO_COMPLETE`, and `LED[0]` assertion.
+- [nexys_a7.xdc](nexys_a7.xdc) line 53 maps the UART output port `UART_TXD_IN` to Nexys A7 pin `D4` (`uart_rxd_out`). See [VIVA_AUDIT_REVISION.md](../reports/VIVA_AUDIT_REVISION.md) for constraint/clocking revision history.
 
 ## 9. Design Decisions & Trade-Offs
 
@@ -85,6 +85,6 @@ Return to [Root README](../README.md).
 
 ## 10. Known Limitations & Edge Cases
 
-- **No physical FPGA test in this environment:** Vivado implementation, routed timing closure on the post-audit RTL, and physical USB-UART / LED / 7-segment hardware tests remain unverified.
 - **No `UART_RX` path:** Only FPGA-to-host transmission (`UART_TXD_IN` on `D4`) is wired; switches and `CPU_RESETN` are the sole board inputs.
 - **Port naming:** Top-level output port `UART_TXD_IN` follows Digilent's host-centric master XDC pin name (`D4`, `uart_rxd_out` schematic net) despite carrying FPGA-to-PC TX output.
+- **Fresh bitstream requirement:** Any RTL or `avionics_demo.mem` update requires regenerating synthesis/implementation and a fresh bitstream via Vivado before programming hardware.

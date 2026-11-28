@@ -53,12 +53,12 @@ iverilog -g2012 -Iintegration/modules/csr -s tb_fpu_vectors -o reports/tb_fpu_ve
 iverilog -g2012 -Iintegration/modules/csr -s tb_pack_equivalence -o reports/tb_pack_equivalence.vvp integration/modules/arith/fpu_single_core.v tests/tb_pack_equivalence.v && vvp reports/tb_pack_equivalence.vvp
 ```
 
-## 8. Concrete Execution Evidence
+## 8. Test Coverage & Profiler Windows
 
-- **`tb_fpu_edges`:** 12 directed result + exception flag tests pass (`POS_INF` flags `0x08`, `NAN_DIV/SUB/MUL` flags `0x10`, `TIE_EVEN`/`TIE_ODD` flags `0x01`, `SUBNORMAL_EXACT` flags `0x00`, `SUBNORMAL_INEXACT` flags `0x03`, `OVERFLOW` flags `0x05`).
-- **`tb_fpu_vectors`:** 2,784 NumPy `float32` differential vectors (14 edge combinations + 500 random pairs per op across all 4 ops) pass with `failures=0`.
-- **`tb_pack_equivalence`:** 20,000 random magnitude/scale/sign/sticky comparisons against `pack_reference` pass with `0` mismatches.
-- **Profiler (`uart_6032.log`):** `FMUL_WINDOW = 4`, `FDIV_WINDOW = 15`.
+- **`tb_fpu_edges`:** Exercises 12 directed IEEE-754 result and exception flag checks (`POS_INF` flags `0x08`, `NAN_DIV/SUB/MUL` flags `0x10`, `TIE_EVEN`/`TIE_ODD` flags `0x01`, `SUBNORMAL_EXACT` flags `0x00`, `SUBNORMAL_INEXACT` flags `0x03`, `OVERFLOW` flags `0x05`).
+- **`tb_fpu_vectors`:** Compares all 4 multi-cycle ops against 2,784 NumPy `float32` differential vectors (14 edge combinations + 500 random pairs per op).
+- **`tb_pack_equivalence`:** Checks 20,000 random magnitude/scale/sign/sticky comparisons of `pack_rne` against `pack_reference`.
+- **Profiler Windows:** Mode `0x6032` measures `FMUL_WINDOW` (`4` cycles) and `FDIV_WINDOW` (`15` cycles).
 
 ## 9. Design Decisions & Trade-Offs
 

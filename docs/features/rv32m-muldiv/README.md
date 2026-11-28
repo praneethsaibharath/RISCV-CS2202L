@@ -53,10 +53,10 @@ iverilog -g2012 -Iintegration/modules/csr -s tb_integer_edges -o reports/tb_inte
 vvp reports/tb_integer_edges.vvp
 ```
 
-## 8. Concrete Execution Evidence
+## 8. Test Coverage & Profiler Window
 
-- **`tb_integer_edges` (`tests/tb_integer_edges.v`):** Passes 9 multiplier/divider corner checks (`DIV_ZERO`, `DIVU_ZERO`, `REM_ZERO`, `REMU_ZERO`, `DIV_OVERFLOW`, `REM_OVERFLOW`, `MULHU`, `MULH`, `MULHSU`).
-- **Firmware Profiler (`uart_6032.log`):** `PROFILE,DIV_WINDOW,00000020` (`0x20 = 32` cycles for `div 12345678 / 13`).
+- **`tb_integer_edges` (`tests/tb_integer_edges.v`):** Exercises 9 multiplier/divider corner checks (`DIV_ZERO`, `DIVU_ZERO`, `REM_ZERO`, `REMU_ZERO`, `DIV_OVERFLOW`, `REM_OVERFLOW`, `MULHU`, `MULH`, `MULHSU`) alongside ALU/Zbb edge cases.
+- **Firmware Profiler Window:** Mode `0x6032` measures `DIV_WINDOW` (`32` cycles for standard division `12345678 / 13`).
 
 ## 9. Design Decisions & Trade-Offs
 

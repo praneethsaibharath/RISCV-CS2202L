@@ -14,7 +14,7 @@ Return to [Root README](../../../README.md).
    - **`CSV,<11 hex fields>`:** Enforces strict sequential packet indices `0..99`, resolves packet-zero cache self-test consistency (`SW[13]`), computes `HostGoldenModel.step(iter, sw, raw_hex)`, `expected_input_bits(iter)`, and `expected_integer_result(iter, sw)`, increments `self.failures` on any mismatch, updates Matplotlib raw/filtered curves, updates gauges (`IPC`, `stalls`, cached `I/D-cache hit %`), and appends permanent `[FPU #..]` + `[ZBB #..]` proof rows.
    - **`[CC=...] ...` Trace & Metadata:** Parses `SW`, `LED`, `IFPC`, `I_HIT`, `I_MISS`, `D_HIT`, `D_MISS` to drive the 16-bit SW/LED mirrors and cache-hit gauges; renders consecutive `CC 0..255` trace rows displaying `IF PC`, disassembled `WB instruction` (`disassemble()`), and active stall/flush flags, flagging any cycle gap (`self.trace_gap = True`). Rows with `cc >= 256` trigger `_finish_trace_window()` and are hidden.
    - **`PROFILE,<name>,<cycles>` & `RUN_STATS,<sw>,<cycles>,<instret>,<changed>`:** Verifies profiler windows against `{REV8_WINDOW:1, DCACHE_MISS_PENALTY:9, DCACHE_HIT_SERVICE:1, FMUL_WINDOW:4, FDIV_WINDOW:15, DIV_WINDOW:32}` when `SW[15:13] == 3'b011` (`0x6000` mask), and stores `run_stats`.
-   - **`DEMO_COMPLETE`:** Displays final profiler summary, computes `SW[9]` ON-vs-BYPASS comparison (`bp_runs`) for complete passing runs with unchanged switches, and turns status green (`#1B5E20`) only if all `100` packets, all `57` unique checks, `0` failures, and non-synthetic source are verified.
+   - **`DEMO_COMPLETE`:** Displays final profiler summary, computes `SW[9]` ON-vs-BYPASS comparison (`bp_runs`) for complete passing runs with unchanged switches, and turns status green (`#1B5E20`) only if all `100` packets, all `57` unique checks, `0` failures, and non-synthetic source criteria are met.
 
 ## 3. Key Classes, Functions & Data Structures
 
@@ -42,7 +42,7 @@ Return to [Root README](../../../README.md).
 
 ## 7. Build, Run, and Test Independently
 
-- **Headless unit test suite (29 tests, verified passing):**
+- **Headless unit test suite (`tests/test_dashboard.py`):**
   ```sh
   python tests/test_dashboard.py
   ```
@@ -51,9 +51,9 @@ Return to [Root README](../../../README.md).
   python dashboard.py
   ```
 
-## 8. Concrete Test Evidence (`tests/test_dashboard.py`)
+## 8. Test Coverage (`tests/test_dashboard.py`)
 
-`test_dashboard.py` tests exact/mismatched/duplicate/malformed packets, missing checks, forged sender `expected` fields, `HostGoldenModel` mode transitions (`Flight -> Diagnostic -> Flight`), `IF PC` vs `WB instruction` formatting, 256-cycle trace contiguity & missing-cycle gap detection, profiler ordering & validation, `SW[9]` comparison pairing, and exclusion of mid-run switch-changed runs (`Ran 29 tests in 0.004s`, `OK`).
+`test_dashboard.py` defines 29 unit tests covering exact/mismatched/duplicate/malformed packets, missing checks, forged sender `expected` fields, `HostGoldenModel` mode transitions (`Flight -> Diagnostic -> Flight`), `IF PC` vs `WB instruction` formatting, 256-cycle trace contiguity & missing-cycle gap detection, profiler ordering & validation, `SW[9]` comparison pairing, and exclusion of mid-run switch-changed runs.
 
 ## 9. Design Decisions & Trade-Offs
 

@@ -60,11 +60,11 @@ iverilog -g2012 -Iintegration/modules/csr -s tb_integrated_core -o reports/tb_in
 (cd integration/testbench && vvp ../../reports/tb_integrated_core.vvp)
 ```
 
-## 8. Concrete Execution Example (`avionics_demo.c` Self-Checks)
+## 8. Self-Check Hazard Cases (`avionics_demo.c`)
 
 In `firmware/avionics_demo.c` lines 94–99:
-- `LW_ADD_INTERLOCK` (`lw t0,0(ptr)` -> `add val,t0,t0`): verified returning `14` (`7 + 7`) via 1-cycle load-use interlock + `MEM/WB` forwarding.
-- `FLW_FMUL_F0` (`flw ft0,8(ptr)` -> `fmul.s ft1,ft0,ft0,rne`): verified across 6-bit FP IDs (`ft0` = `32` (`6'b100000`), not suppressed by `rd != 0`) returning `0x3F800000` (`1.0f`).
+- `LW_ADD_INTERLOCK` (`lw t0,0(ptr)` -> `add val,t0,t0`): exercises the 1-cycle load-use interlock + `MEM/WB` forwarding returning `14` (`7 + 7`).
+- `FLW_FMUL_F0` (`flw ft0,8(ptr)` -> `fmul.s ft1,ft0,ft0,rne`): exercises 6-bit FP IDs (`ft0` = `32` (`6'b100000`), not suppressed by `rd != 0`) returning `0x3F800000` (`1.0f`).
 
 ## 9. Design Decisions & Trade-Offs
 

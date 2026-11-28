@@ -58,12 +58,10 @@ Full firmware prediction ON vs. BYPASS simulations:
 python tools/run_requested_validation.py
 ```
 
-## 8. Concrete Measurements & Examples
+## 8. Testbench & Mode Comparison
 
-- **`tb_bp_bypass` (`tests/tb_bp_bypass.v`):** Verifies BTB training (`pc=0x0 -> target=0x40`), `bp_bypass_i=1` sequential `PC+4` behavior with zero leaked prediction metadata, stalled `ex_mispredict` recovery, and clean re-enable.
-- **Measured Simulation Comparison ([VALIDATION.md](../../../reports/requested_changes/VALIDATION.md)):**
-  - Flight (`0x2032` ON vs `0x2232` BYPASS): `287,423` cycles (IPC `0.847702`) vs `353,185` cycles (IPC `0.689862`).
-  - Profiler board/UART (`0x6032` ON vs `0x6232` BYPASS): `288,068` cycles vs `353,830` cycles (`+65,762` extra cycles when bypassed).
+- **`tb_bp_bypass` (`tests/tb_bp_bypass.v`):** Exercises BTB training (`pc=0x0 -> target=0x40`), `bp_bypass_i=1` sequential `PC+4` behavior with zero leaked prediction metadata, stalled `ex_mispredict` recovery, and re-enable.
+- **Full-System A/B Switch Comparison (`SW[9]`):** Running modes `0x2032` / `0x6032` (prediction ON) and `0x2232` / `0x6232` (prediction BYPASS) via `tools/run_requested_validation.py` or on hardware feeds `dashboard.py`'s `RUN_STATS` comparison summary.
 
 ## 9. Design Decisions & Trade-Offs
 

@@ -52,29 +52,31 @@ Return to [Root README](../README.md).
 ## 6. Dependencies & Interactions
 
 - Uses [tools/bin_to_mem.py](../tools/bin_to_mem.py) to convert `avionics_demo.bin` into little-endian 32-bit hex words padded to 64 KiB in [avionics_demo.mem](../avionics_demo.mem).
-- Output protocol is parsed and independently verified by [dashboard.py](../dashboard.py), [tests/run_modes.py](../tests/run_modes.py), and [tests/tb_firmware.v](../tests/tb_firmware.v).
+- Output protocol is parsed and checked by [dashboard.py](../dashboard.py), [tests/run_modes.py](../tests/run_modes.py), and [tests/tb_firmware.v](../tests/tb_firmware.v).
 
 ## 7. Build, Run, and Test
 
-- **Rebuild firmware *(unverified locally — RISC-V GCC not installed)*:**
+- **Rebuild firmware:**
   ```sh
   make -B -C firmware
   # Optional prefix override:
   make -B -C firmware CROSS=riscv32-unknown-elf-
   ```
-- **Simulate prebuilt `avionics_demo.mem` (verified via WSL `vvp`):**
+- **Simulate `avionics_demo.mem` in profiler mode (`0x6032`) and check profiler records:**
   ```sh
-  vvp reports/firmware.vvp +SW=6032 +LOG=reports/requested_changes/uart_6032.log
-  python tests/check_profiles.py reports/requested_changes/uart_6032.log
+  python tools/run_tests.py
+  vvp reports/firmware.vvp +SW=6032 +LOG=reports/uart_6032.log
+  python tests/check_profiles.py reports/uart_6032.log
   ```
 
-## 8. Concrete Output Example (`reports/requested_changes/uart_6032.log`)
+## 8. UART Record Protocol
 
-- 57 `CHECK,...` lines (`SELFTEST_FAILURES,00000000,00000000`)
-- 100 `CSV` packets (`00000000`..`00000063`)
-- `RUN_STATS,00006032,0004653A,0003B8D9,00000000` (`288,058` cycles, `243,929` retired)
-- `PROFILE` windows: `REV8_WINDOW=1`, `DCACHE_MISS_PENALTY=9`, `DCACHE_HIT_SERVICE=1`, `FMUL_WINDOW=4`, `FDIV_WINDOW=15`, `DIV_WINDOW=32`
-- `DEMO_COMPLETE`
+In profiler mode (`0x6032`), `avionics_demo.c` emits records in strict sequence:
+- **57 `CHECK,<name>,<actual>,<declared>` lines** concluding with `CHECK,SELFTEST_FAILURES,00000000,00000000`
+- **100 `CSV` packets** (`00000000`..`00000063`), each with 11 fixed-width 8-hex-digit fields
+- **`RUN_STATS,<sw_initial>,<cycles>,<instret>,<changed>`**
+- **6 `PROFILE,<window>,<cycles>` records:** `REV8_WINDOW` (`1`), `DCACHE_MISS_PENALTY` (`9`), `DCACHE_HIT_SERVICE` (`1`), `FMUL_WINDOW` (`4`), `FDIV_WINDOW` (`15`), `DIV_WINDOW` (`32`)
+- **`DEMO_COMPLETE`**
 
 ## 9. Design Decisions & Trade-Offs
 

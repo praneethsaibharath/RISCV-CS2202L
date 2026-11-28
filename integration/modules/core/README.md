@@ -62,9 +62,9 @@ iverilog -g2012 -Iintegration/modules/csr -s tb_integrated_core -o reports/tb_in
 ```
 Also covered by `tb_zbb_observer` and `tb_firmware` via `python tools/run_tests.py`.
 
-## 8. Concrete Execution Example
+## 8. Integration Program Coverage
 
-From [tb_integrated_core.log](../../../reports/tb_integrated_core.log), `tb_integrated_core` executes [integration_prog.S](../../testbench/integration_prog.S) and verifies writeback commits across integer, RV32M, Zbb, FPU (`rd=x44..x48` corresponding to `f12..f16`), D-cache, BTB, and CSR readback (`118` cycles, `21` retired instructions, `99` stall cycles, `1` branch, `19/19` checks passing).
+`tb_integrated_core` executes [integration_prog.S](../../testbench/integration_prog.S) against [memory_model.v](../../testbench/memory_model.v) and checks 19 register/CSR writeback assertions spanning integer ALU, RV32M (`mul`/`div`), Zbb (`clz`/`cpop`/`max`/`min`/`andn`), IEEE-754 FPU (`fadd.s`/`fmul.s`, `rd=x44..x48` for `f12..f16`), D-cache `sw`/`lw`, BTB taken-branch prediction, and hardware CSR counters (`cycle`, `instret`, `hpmcounter5`, `hpmcounter7`).
 
 ## 9. Design Decisions & Trade-Offs
 

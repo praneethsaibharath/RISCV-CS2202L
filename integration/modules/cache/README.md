@@ -64,11 +64,11 @@ iverilog -g2012 -s tb_cache_bypass_store -o reports/tb_cache_bypass_store.vvp in
 iverilog -g2012 -s tb_cache_toggle -o reports/tb_cache_toggle.vvp integration/modules/cache/dcache_controller.v tests/tb_cache_toggle.v && vvp reports/tb_cache_toggle.vvp
 ```
 
-## 8. Concrete Test Evidence
+## 8. Testbench Coverage
 
-- **`tb_cache_latency`:** Verifies both I-cache and D-cache across all 4 word offsets (`0..3`) in cached and bypass modes: exactly `9` stalls + `1` service cycle per cold/bypass access, accumulating `36` stalls across 4 independent accesses.
-- **`tb_cache_bypass_store`:** Verifies bypass store takes `9` stall cycles, issues `1` backing memory write, and subsequent bypass load stalls `9` cycles and reads back the written word.
-- **`tb_cache_toggle`:** Verifies a bypass store invalidates a stale cached line and toggling `cache_bypass_i` mid-refill preserves the latched `refill_bypass` mode.
+- **`tb_cache_latency`:** Exercises both I-cache and D-cache across all 4 word offsets (`0..3`) in cached and bypass modes (`9` stalls + `1` service cycle per cold/bypass access).
+- **`tb_cache_bypass_store`:** Exercises bypass store (`9` stall cycles, `1` backing memory write) followed by a bypass load reading back the written word.
+- **`tb_cache_toggle`:** Checks stale cached-line invalidation on bypass store and latching of `refill_bypass` across mid-refill `cache_bypass_i` toggles.
 
 ## 9. Design Decisions & Trade-Offs
 

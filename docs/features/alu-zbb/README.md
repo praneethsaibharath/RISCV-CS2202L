@@ -52,10 +52,10 @@ vvp reports/tb_alu_audit.vvp
 ```
 Also covered by `tb_integer_edges`, `tb_integrated_core`, and `tb_zbb_observer`.
 
-## 8. Concrete Execution Evidence
+## 8. Test Coverage & Firmware Usage
 
-- **1,920-Case Randomized Audit (`tb_alu_audit`):** Tests 24 operations (`80` seeded random cases each across all 18 Zbb ops + `add`, `sub`, `sra`, `srai`, `srl`, `slt`) -> `ALU AUDIT cases=1920 failures=0`.
-- **Avionics Firmware Profiler (`uart_6032.log`):** `PROFILE,REV8_WINDOW,00000001` confirms single-cycle `rev8` execution; `avionics_demo.c` uses `rev8` (endian swap), `max` (clamp `< 0` to `0`), and `cpop` (parity bit count) on every packet.
+- **1,920-Case Randomized Audit (`tb_alu_audit`):** Tests all 18 implemented Zbb instructions plus `add`, `sub`, `sra`, `srai`, `srl`, and `slt` across `80` deterministic seeded random operand pairs each (`1,920` cases total).
+- **Avionics Firmware Profiler:** `avionics_demo.c` exercises `rev8` (endian conversion), `max` (negative-clamp), and `cpop` (parity bit count) on every packet, and isolates single-cycle `rev8` execution under `REV8_WINDOW` in profiler mode (`0x6032`).
 
 ## 9. Design Decisions & Trade-Offs
 

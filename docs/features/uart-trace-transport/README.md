@@ -65,10 +65,10 @@ iverilog -g2012 -s tb_uart -o reports/tb_uart.vvp board/uart_tx.v tests/tb_uart.
 iverilog -g2012 -s tb_trace_transport -o reports/tb_trace_transport.vvp board/uart_tx.v board/uart_trace_transport.v tests/tb_trace_transport.v && vvp reports/tb_trace_transport.vvp
 ```
 
-## 8. Concrete Test Evidence
+## 8. Testbench Coverage
 
-- **`tb_uart` (`tests/tb_uart.v`):** Transmits `0xA5` at `50 MHz` (`DIVISOR = 434` ticks/bit), verifying start bit, 8 LSB-first data bits, and stop bit.
-- **`tb_trace_transport` (`tests/tb_trace_transport.v`):** Drives 8 simultaneous snapshot/reason cases (`0xA000`, `0x9400` overlapping I-miss + FPU, `0xC000`, `0x8400`, `0x8200`, `0x0800`, `0x0000`, `0x2000` non-stalling store miss) interleaved with `"CSV,AB\n"`, verifying `8` intact 271-byte traces + `1` uncorrupted CSV line.
+- **`tb_uart` (`tests/tb_uart.v`):** Transmits `0xA5` at `50 MHz` (`DIVISOR = 434` ticks/bit), checking the start bit, 8 LSB-first data bits, and stop bit.
+- **`tb_trace_transport` (`tests/tb_trace_transport.v`):** Drives 8 simultaneous snapshot/reason cases (`0xA000`, `0x9400` overlapping I-miss + FPU, `0xC000`, `0x8400`, `0x8200`, `0x0800`, `0x0000`, `0x2000` non-stalling store miss) interleaved with `"CSV,AB\n"` across 8 271-byte traces and 1 atomic CSV line.
 
 ## 9. Design Decisions & Trade-Offs
 

@@ -49,7 +49,7 @@ All four modules share:
 
 ## 7. Build, Run, and Test Independently
 
-Verified as part of `pipeline_5stage` in `tb_integrated_core` and `tb_firmware` (`python tools/run_tests.py`). Notice `tb_integrated_core` specifically exercises `LW`/`FLW` followed by dependent consumers and multi-cycle math stalls.
+Exercised as part of `pipeline_5stage` in `tb_integrated_core` and `tb_firmware` (`python tools/run_tests.py`). In particular, `tb_integrated_core` tests `LW`/`FLW` followed by dependent consumers and multi-cycle math stalls.
 
 ## 8. Concrete Code Detail (`flush` vs `stall` Precedence)
 
